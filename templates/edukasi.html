@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Stunting - StuntGuard Lohbener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar">
+    <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+            <h2>StuntGuard</h2>
+            <span>Puskesmas Lohbener</span>
+        </div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/edukasi" class="active">Edukasi</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/login-warga" class="btn-primary">Masuk</a></li>
+    </ul>
+</nav>
+
+<header class="hero container text-center">
+    <span class="badge">Pusat Informasi Kesehatan</span>
+    <h1 class="mt-3">Mari Bersama Cegah Stunting<br>Demi Masa Depan Ananda</h1>
+    <p class="hero-desc">Kenali gejalanya, pahami penyebabnya, dan lakukan langkah nyata sejak 1000 Hari Pertama Kehidupan.</p>
+</header>
+
+<main class="container py-5">
+    <div class="info-grid mb-5">
+        <div class="info-card">
+            <div class="icon-circle bg-blue"><i class="fas fa-baby"></i></div>
+            <h3 class="mt-3">Apa itu Stunting?</h3>
+            <p>Kondisi gagal tumbuh pada anak balita akibat kekurangan gizi kronis sehingga anak terlalu pendek untuk usianya.</p>
+        </div>
+        <div class="info-card">
+            <div class="icon-circle bg-red"><i class="fas fa-brain"></i></div>
+            <h3 class="mt-3">Dampak Jangka Panjang</h3>
+            <p>Menurunnya kemampuan kognitif, kekebalan tubuh yang rendah, dan risiko penyakit degeneratif di masa dewasa.</p>
+        </div>
+    </div>
+
+    <section class="bg-white p-5 rounded-30 shadow-sm border-light">
+        <h2 class="section-title text-center mb-5">5 Langkah Nyata Cegah Stunting</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="step-item">
+                    <span class="step-num">01</span>
+                    <div class="step-text">
+                        <h4>Nutrisi Ibu Hamil</h4>
+                        <p>Konsumsi gizi seimbang dan Tablet Tambah Darah (TTD) minimal 90 tablet selama kehamilan.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">02</span>
+                    <div class="step-text">
+                        <h4>ASI Eksklusif</h4>
+                        <p>Berikan hanya air susu ibu saja tanpa tambahan apapun hingga bayi berusia 6 bulan.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">03</span>
+                    <div class="step-text">
+                        <h4>MPASI Berkualitas</h4>
+                        <p>Setelah 6 bulan, berikan makanan pendamping yang kaya protein hewani (telur, ikan, daging).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="step-item">
+                    <span class="step-num">04</span>
+                    <div class="step-text">
+                        <h4>Imunisasi & Posyandu</h4>
+                        <p>Pantau pertumbuhan dan lengkapi imunisasi dasar di Puskesmas atau Posyandu terdekat.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">05</span>
+                    <div class="step-text">
+                        <h4>Sanitasi Sehat</h4>
+                        <p>Pastikan akses air bersih dan cuci tangan pakai sabun untuk mencegah diare pada anak.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-5 p-5 rounded-30 bg-blue-light text-center border-blue">
+        <h3 class="mb-4 text-blue-dark">Tabel Referensi Tinggi Badan Ideal (WHO)</h3>
+        <div class="table-responsive">
+            <table class="table-custom">
+                <thead>
+                    <tr>
+                        <th>Usia (Bulan)</th>
+                        <th>Laki-Laki (cm)</th>
+                        <th>Perempuan (cm)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>0 (Lahir)</td><td>49.9 cm</td><td>49.1 cm</td></tr>
+                    <tr><td>6 Bulan</td><td>67.6 cm</td><td>65.7 cm</td></tr>
+                    <tr><td>12 Bulan</td><td>75.7 cm</td><td>74.0 cm</td></tr>
+                    <tr><td>24 Bulan</td><td>87.1 cm</td><td>85.7 cm</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="mt-4 text-muted small">*Data ini merupakan standar median pertumbuhan anak sehat.</p>
+    </section>
+
+    <div class="cta-banner mt-5 text-white text-center rounded-30 p-5 shadow-lg">
+        <h2 class="mb-3">Sudahkah Anak Anda Terpantau Hari Ini?</h2>
+        <p class="mb-4">Gunakan sistem StuntGuard untuk mendapatkan analisis pertumbuhan otomatis berdasarkan data medis terkini.</p>
+        <a href="/login-warga" class="btn-white">Pantau Pertumbuhan Sekarang</a>
+    </div>
+</main>
+
+<footer class="footer mt-5">
+    <div class="container text-center py-4 border-top">
+        <p class="mb-0">© 2026 <strong>StuntGuard Team</strong> — Puskesmas Lohbener, Indramayu</p>
+        <small class="text-muted">Data Standar Pertumbuhan berdasarkan Keputusan Menteri Kesehatan RI.</small>
+    </div>
+</footer>
+
+</body>
+</html>

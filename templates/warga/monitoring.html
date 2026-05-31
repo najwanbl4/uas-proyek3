@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Perkembangan - StuntGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <nav class="bg-white shadow-sm p-4 mb-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/dashboard-warga" class="text-blue-600 font-bold flex items-center gap-2">
+                <span>←</span> Beranda
+            </a>
+            <span class="font-bold text-slate-800">Monitoring Ananda</span>
+            <div class="w-10"></div> 
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 pb-10">
+        
+        {% if riwayat %}
+        <div id="chart-data-store" 
+             data-labels='{{ labels|tojson|safe }}' 
+             data-tinggi='{{ data_tinggi|tojson|safe }}' 
+             data-berat='{{ data_berat|tojson|safe }}' 
+             style="display: none;">
+        </div>
+        {% endif %}
+
+        {% if riwayat %}
+        <header class="mb-6 flex justify-between items-end">
+            <div>
+                <p class="text-sm text-slate-500 font-medium">Laporan Perkembangan</p>
+                <h2 class="text-2xl font-extrabold text-slate-800 italic">Ananda <span class="text-blue-600">{{ nama_terpilih }}</span></h2>
+            </div>
+            <div class="text-right">
+                <span class="text-[10px] md:text-xs font-bold bg-blue-100 text-blue-600 px-3 py-1 rounded-full uppercase italic">
+                    Update: {{ riwayat[-1].tanggal.strftime('%d/%m/%Y') if riwayat[-1].tanggal else '-' }}
+                </span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border">
+                <h4 class="text-xs font-bold text-slate-400 mb-2 uppercase text-center">Tren Tinggi Badan (TB)</h4>
+                <div class="h-64">
+                    <canvas id="chartTinggi"></canvas>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl shadow-sm border">
+                <h4 class="text-xs font-bold text-slate-400 mb-2 uppercase text-center">Tren Berat Badan (BB)</h4>
+                <div class="h-64">
+                    <canvas id="chartBerat"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border overflow-hidden">
+            <div class="p-5 border-b bg-slate-50/50">
+                <h4 class="font-bold text-slate-700">Detail Histori Pemeriksaan</h4>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold tracking-widest">
+                        <tr>
+                            <th class="px-6 py-4">Waktu Pengecekan</th>
+                            <th class="px-6 py-4">Umur</th>
+                            <th class="px-6 py-4">Tinggi</th>
+                            <th class="px-6 py-4">Berat</th>
+                            <th class="px-6 py-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for r in riwayat %}
+                        <tr class="hover:bg-blue-50/30 transition">
+                            <td class="px-6 py-4 font-semibold text-blue-600 text-[11px]">
+                                {{ r.tanggal.strftime('%d %b %Y, %H:%M') if r.tanggal else '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-slate-700">{{ r.umur }} bln</td>
+                            <td class="px-6 py-4 text-slate-600">{{ r.tinggi }} cm</td>
+                            <td class="px-6 py-4 text-slate-600">{{ r.berat }} kg</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase {% if r.hasil|upper == 'BERISIKO' %}bg-red-100 text-red-600{% else %}bg-emerald-100 text-emerald-600{% endif %}">
+                                    {{ r.hasil }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </main>
+
+    <script>
+    const store = document.getElementById('chart-data-store');
+    
+    if (store) {
+        const labels = JSON.parse(store.dataset.labels);
+        const dataTinggi = JSON.parse(store.dataset.tinggi);
+        const dataBerat = JSON.parse(store.dataset.berat);
+
+        // Fungsi opsi chart yang dioptimalkan untuk KURVA MULUS
+        const createOptions = (unit, labelY, color) => ({
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                intersect: false,
+                mode: 'index',
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    titleColor: '#1e293b',
+                    bodyColor: '#1e293b',
+                    borderColor: color,
+                    borderWidth: 1,
+                    padding: 10,
+                    displayColors: false,
+                    callbacks: {
+                        label: (context) => ` ${labelY}: ${context.raw} ${unit}`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    grid: { 
+                        color: '#f1f5f9',
+                        drawBorder: false 
+                    },
+                    ticks: {
+                        font: { size: 10, weight: '500' },
+                        color: '#64748b'
+                    }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: {
+                        font: { size: 10, weight: '500' },
+                        color: '#64748b'
+                    }
+                }
+            }
+        });
+
+        if (labels.length > 0) {
+            // Chart Tinggi Badan (BIRU)
+            new Chart(document.getElementById('chartTinggi'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: dataTinggi,
+                        borderColor: '#2563eb', // Blue-600
+                        backgroundColor: (context) => {
+                            const ctx = context.chart.ctx;
+                            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+                            gradient.addColorStop(0, 'rgba(37, 99, 235, 0.2)');
+                            gradient.addColorStop(1, 'rgba(37, 99, 235, 0)');
+                            return gradient;
+                        },
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#2563eb',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 6,
+                        tension: 0.4, // KURVA MULUS
+                        fill: true
+                    }]
+                },
+                options: createOptions('cm', 'Tinggi', '#2563eb')
+            });
+
+            // Chart Berat Badan (HIJAU)
+            new Chart(document.getElementById('chartBerat'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: dataBerat,
+                        borderColor: '#10b981', // Emerald-500
+                        backgroundColor: (context) => {
+                            const ctx = context.chart.ctx;
+                            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+                            gradient.addColorStop(0, 'rgba(16, 185, 129, 0.2)');
+                            gradient.addColorStop(1, 'rgba(16, 185, 129, 0)');
+                            return gradient;
+                        },
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#10b981',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 6,
+                        tension: 0.4, // KURVA MULUS
+                        fill: true
+                    }]
+                },
+                options: createOptions('kg', 'Berat', '#10b981')
+            });
+        }
+    }
+</script>
+</body>
+</html>

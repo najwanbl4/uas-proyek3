@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StuntGuard Lohbener - Overview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+            <h2>StuntGuard</h2>
+            <span>Puskesmas Lohbener</span>
+        </div>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/edukasi">Edukasi</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/admin/login" class="nav-admin">Portal Petugas</a></li>
+    </ul>
+</nav>
+
+<section class="hero container">
+    <p class="badge">Sistem Informasi & Pendukung Keputusan Stunting</p>
+
+    <h1>
+        Pantau Tumbuh Kembang Balita<br>
+        Digitalisasi Puskesmas Lohbener
+    </h1>
+
+    <p class="hero-desc">
+        Selamat datang di platform StuntGuard. Sistem terintegrasi untuk membantu orang tua memantau riwayat pertumbuhan anak secara privat dan membantu tenaga kesehatan dalam analisis data kewilayahan.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="/login-warga" class="btn-primary">
+            Masuk sebagai Orang Tua
+        </a>
+
+        <a href="/admin/login" class="btn-secondary">
+            Portal Admin (Petugas)
+        </a>
+    </div>
+</section>
+
+<section class="container info-grid">
+    <div class="info-card">
+        <h3>Akses Terproteksi</h3>
+        <p>Demi keamanan data medik, orang tua wajib masuk menggunakan NIK untuk melakukan prediksi dan melihat riwayat kesehatan balita.</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Monitoring Pertumbuhan</h3>
+        <p>Dapatkan visualisasi grafik perkembangan tinggi dan berat badan anak setiap bulan untuk mendeteksi risiko stunting lebih dini.</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Analisis Data Wilayah</h3>
+        <p>Portal khusus bagi tenaga kesehatan untuk memantau tren kesehatan masyarakat guna menentukan langkah intervensi gizi yang tepat.</p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 20px;">
+        <p><strong>Puskesmas Lohbener</strong></p>
+        <p>Sistem Prediksi Risiko Stunting — Mendukung Program Pencegahan Stunting Nasional © 2026</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang Sistem</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+            <h2>StuntGuard</h2>
+            <span>Puskesmas Lohbener</span>
+        </div>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/cek-risiko">Cek Risiko</a></li>
+        <li><a href="/edukasi">Edukasi</a></li>
+        <li><a href="/tentang" class="active">Tentang</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+    <section class="hero small">
+        <p class="badge">Informasi Sistem</p>
+        <h1>Tentang Sistem</h1>
+        <p class="subtitle">
+            Sistem ini dikembangkan sebagai pendukung keputusan untuk membantu
+            klasifikasi risiko stunting pada balita.
+        </p>
+    </section>
+
+    <section class="info-card">
+        <h3>Nama Sistem</h3>
+        <p>StuntGuard Lohbener</p>
+    </section>
+
+    <section class="info-card">
+        <h3>Tujuan Sistem</h3>
+        <p>
+            Sistem ini bertujuan membantu masyarakat dan tenaga kesehatan di
+            wilayah kerja Puskesmas Lohbener dalam mengidentifikasi risiko stunting,
+            memberikan rekomendasi gizi, serta mendukung evaluasi intervensi gizi.
+        </p>
+    </section>
+
+    <section class="info-card">
+        <h3>Metode yang Digunakan</h3>
+        <ul class="bullet-list">
+            <li>Machine Learning untuk klasifikasi risiko stunting.</li>
+            <li>Random Forest sebagai model akhir berdasarkan hasil evaluasi terbaik.</li>
+            <li>Dataset gizi untuk rekomendasi makanan.</li>
+            <li>Open-Meteo API untuk analisis kondisi lingkungan sebagai faktor pendukung.</li>
+        </ul>
+    </section>
+
+    <section class="info-card">
+        <h3>Mitra Sistem</h3>
+        <p>Puskesmas Lohbener, Kabupaten Indramayu.</p>
+    </section>
+</main>
+
+</body>
+</html>

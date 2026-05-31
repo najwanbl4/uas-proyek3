@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Orang Tua - StuntGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="background: #f5f7fb; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: 'Inter', sans-serif; margin: 0;">
+
+    <div class="form-card" style="width: 100%; max-width: 420px; padding: 40px; text-align: center; background: white; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+        
+        <div class="brand-logo" style="margin: 0 auto 20px auto; background: #0061ff; color: white; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-weight: bold; font-size: 20px;">S</div>
+        
+        <h2 style="margin-bottom: 10px; color: #1e293b; font-size: 24px; font-weight: 700;">Masuk Orang Tua</h2>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 30px; line-height: 1.5;">
+            Silakan masukkan NIK Anda untuk mengakses<br>data tumbuh kembang buah hati.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div style="background: #fef2f2; color: #dc2626; padding: 12px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; border: 1px solid #fecaca; text-align: left;">
+                ⚠️ {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="/login-warga" method="POST">
+            <div class="form-group" style="text-align: left; margin-bottom: 20px;">
+                <label for="nik" style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 8px;">NIK Orang Tua</label>
+                <input type="text" id="nik" name="nik" placeholder="Contoh: 3212XXXXXXXXXXXX" required 
+                       style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 14px; box-sizing: border-box;">
+            </div>
+
+            <div class="form-group" style="text-align: left; margin-bottom: 30px;">
+                <label for="password" style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 8px;">Kata Sandi</label>
+                <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required 
+                       style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 14px; box-sizing: border-box;">
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; border-radius: 12px; border: none; background: #0061ff; color: white; font-weight: 600; font-size: 16px; cursor: pointer; transition: background 0.2s;">
+                Masuk ke Dashboard
+            </button>
+        </form>
+
+        <div style="margin-top: 25px; border-top: 1px solid #f1f5f9; padding-top: 20px;">
+            <p style="font-size: 14px; color: #64748b; margin-top: 20px;">
+                Belum punya akun? <a href="/register-warga" style="text-decoration: none; color: #0061ff; font-weight: 600;">Daftar Mandiri di Sini</a>
+            </p>
+            <div style="margin-top: 15px;">
+                <a href="/" style="text-decoration: none; color: #94a3b8; font-size: 13px;">← Kembali ke Beranda</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

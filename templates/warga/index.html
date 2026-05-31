@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Risiko Stunting - StuntGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script> </head>
+<body class="bg-slate-50">
+
+<nav class="bg-white shadow-sm p-4 mb-8">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold text-xl">S</div>
+            <div>
+                <h2 class="font-bold text-slate-800 leading-none">StuntGuard</h2>
+                <span class="text-xs text-slate-500">Puskesmas Lohbener</span>
+            </div>
+        </div>
+        <ul class="flex gap-6 text-sm font-medium text-slate-600">
+            <li><a href="/dashboard-warga" class="hover:text-blue-600">Dashboard</a></li>
+            <li><a href="/cek-risiko" class="text-blue-600 font-bold border-b-2 border-blue-600 pb-1">Cek Risiko</a></li>
+            <li><a href="/pantau-perkembangan" class="hover:text-blue-600">Monitoring</a></li>
+            <li><a href="/logout" class="text-red-500 hover:text-red-700">Keluar</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="max-w-4xl mx-auto px-4 pb-12">
+    <header class="mb-10 text-center md:text-left">
+        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Layanan Masyarakat</span>
+        <h1 class="text-3xl font-bold text-slate-900 mt-4">Cek Risiko Stunting Balita</h1>
+        <p class="text-slate-600 mt-2">
+            Masukkan data balita untuk mendapatkan hasil klasifikasi risiko menggunakan Machine Learning, 
+            lengkap dengan rekomendasi gizi khas Lohbener.
+        </p>
+    </header>
+
+    <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-100">
+        <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Form Input Data Balita
+        </h3>
+
+        <form action="/cek-risiko" method="post" id="predictForm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Nama Lengkap Balita</label>
+                    <input type="text" name="nama_balita" value="{{ session.get('nama_balita', '') }}" 
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" 
+                           placeholder="Masukkan nama anak" required>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Jenis Kelamin</label>
+                    <select name="jenis_kelamin" class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" required>
+                        <option value="" disabled>Pilih jenis kelamin</option>
+                        <option value="laki-laki" {{ 'selected' if session.get('jenis_kelamin') == 'laki-laki' }}>Laki-laki</option>
+                        <option value="perempuan" {{ 'selected' if session.get('jenis_kelamin') == 'perempuan' }}>Perempuan</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Umur (Bulan)</label>
+                    <input type="number" name="umur" step="0.1" min="0" max="60" 
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" 
+                           placeholder="Contoh: 24" required>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Berat Badan (kg)</label>
+                    <input type="number" name="berat" step="0.01" min="1" 
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" 
+                           placeholder="Contoh: 10.5" required>
+                </div>
+
+                <div class="flex flex-col">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Tinggi Badan (cm)</label>
+                    <input type="number" name="tinggi" step="0.1" min="30" 
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" 
+                           placeholder="Contoh: 85.5" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-200 transition-all flex items-center justify-center gap-3" id="submitBtn">
+                <span id="btnText">Mulai Prediksi Stunting</span>
+                <div id="btnLoading" class="hidden border-4 border-t-transparent border-white w-6 h-6 rounded-full animate-spin"></div>
+            </button>
+        </form>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+            <div class="text-blue-600 font-bold text-xl mb-2">01</div>
+            <h4 class="font-bold text-slate-800 mb-1">Input Data</h4>
+            <p class="text-sm text-slate-500 text-balance">Gunakan data timbangan terbaru dari Posyandu desa.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+            <div class="text-blue-600 font-bold text-xl mb-2">02</div>
+            <h4 class="font-bold text-slate-800 mb-1">Analisis ML</h4>
+            <p class="text-sm text-slate-500 text-balance">Sistem membandingkan data dengan model pertumbuhan balita.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+            <div class="text-blue-600 font-bold text-xl mb-2">03</div>
+            <h4 class="font-bold text-slate-800 mb-1">Hasil & Gizi</h4>
+            <p class="text-sm text-slate-500 text-balance">Dapatkan saran makanan lokal yang kaya akan gizi.</p>
+        </div>
+    </div>
+</main>
+
+<script>
+    const form = document.getElementById("predictForm");
+    const btnText = document.getElementById("btnText");
+    const btnLoading = document.getElementById("btnLoading");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", function () {
+        btnText.innerText = "Sedang Memproses...";
+        btnLoading.classList.remove("hidden");
+        submitBtn.classList.add("opacity-80", "cursor-not-allowed");
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun Orang Tua - StuntGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="background: #f5f7fb; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px;">
+
+    <div class="form-card" style="width: 100%; max-width: 450px; padding: 40px;">
+        <div class="brand-logo" style="margin: 0 auto 20px auto;">S</div>
+        <h2 style="text-align: center; margin-bottom: 10px;">Daftar Akun Baru</h2>
+        <p style="text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 30px;">
+            Lengkapi data di bawah ini untuk mulai memantau tumbuh kembang anak.
+        </p>
+
+        <form action="/register-warga" method="POST">
+            <div style="margin-bottom: 15px;">
+                <label>NIK Orang Tua</label>
+                <input type="text" name="nik" placeholder="Masukkan 16 digit NIK" required>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Nama Balita</label>
+                <input type="text" name="nama_balita" placeholder="Nama lengkap balita" required>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Jenis Kelamin</label>
+                <select name="jenis_kelamin" required>
+                    <option value="laki-laki">Laki-laki</option>
+                    <option value="perempuan">Perempuan</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 25px;">
+                <label>Kata Sandi</label>
+                <input type="password" name="password" placeholder="Buat kata sandi minimal 6 karakter" required>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 15px;">
+                Daftar Sekarang
+            </button>
+        </form>
+
+        <div style="margin-top: 25px; text-align: center; font-size: 13px; color: #6b7280;">
+            Sudah punya akun? <a href="/login-warga" style="text-decoration: none; color: #2563eb; font-weight: 600;">Masuk di sini</a>
+        </div>
+    </div>
+
+</body>
+</html>
